@@ -1,0 +1,362 @@
+@import 'tailwindcss';
+
+/* ---------- design tokens: every theme sets the same variables ---------- */
+:root,
+[data-theme='light'] {
+  --bg: #f6f5fb;
+  --surface: #ffffff;
+  --surface-2: #efedf8;
+  --fg: #1c1b2b;
+  --muted: #62607a;
+  --line: #e1def0;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --on-primary: #ffffff;
+  --accent-soft: #e9e7fd;
+  --danger: #c62828;
+  --success: #1b7f4b;
+  --shadow: 0 1px 2px rgb(28 27 43 / 0.06), 0 6px 20px rgb(28 27 43 / 0.07);
+  --reader-bg: #ffffff;
+  --reader-fg: #1f1e2e;
+  --hl-yellow: #fde68a;
+  --hl-green: #a7f3d0;
+  --hl-blue: #bfdbfe;
+  --hl-pink: #fbcfe8;
+  --active-para: rgb(79 70 229 / 0.12);
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: #0f0f17;
+  --surface: #181824;
+  --surface-2: #222233;
+  --fg: #ecebf7;
+  --muted: #a3a1bd;
+  --line: #2f2f45;
+  --primary: #8b83ff;
+  --primary-hover: #a29cff;
+  --on-primary: #11101e;
+  --accent-soft: #28264a;
+  --danger: #ff8a80;
+  --success: #6fdc9f;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+  --reader-bg: #14141f;
+  --reader-fg: #dcdbea;
+  --hl-yellow: #8a6d12;
+  --hl-green: #1f6b4b;
+  --hl-blue: #254f8c;
+  --hl-pink: #8c2f63;
+  --active-para: rgb(139 131 255 / 0.18);
+  color-scheme: dark;
+}
+[data-theme='sepia'] {
+  --bg: #efe6d2;
+  --surface: #f8f0dd;
+  --surface-2: #eadfc6;
+  --fg: #3b2f1e;
+  --muted: #76664c;
+  --line: #dccfae;
+  --primary: #8a4b14;
+  --primary-hover: #6f3a0c;
+  --on-primary: #fff8ea;
+  --accent-soft: #ecdcb7;
+  --danger: #a52a1b;
+  --success: #3f6b2a;
+  --shadow: 0 1px 2px rgb(59 47 30 / 0.1), 0 6px 20px rgb(59 47 30 / 0.1);
+  --reader-bg: #f4ead3;
+  --reader-fg: #433422;
+  --hl-yellow: #f2d36b;
+  --hl-green: #b7d99a;
+  --hl-blue: #a9c6dd;
+  --hl-pink: #e8b6bf;
+  --active-para: rgb(138 75 20 / 0.14);
+  color-scheme: light;
+}
+/* Bonus themes (unlocked temporarily via an optional rewarded ad) */
+[data-theme='midnight'] {
+  --bg: #000;
+  --surface: #0b0b0d;
+  --surface-2: #151519;
+  --fg: #e6e6ea;
+  --muted: #9a9aa6;
+  --line: #24242b;
+  --primary: #4cc3ff;
+  --primary-hover: #7ad3ff;
+  --on-primary: #00131c;
+  --accent-soft: #0b2230;
+  --danger: #ff8a80;
+  --success: #6fdc9f;
+  --shadow: none;
+  --reader-bg: #000;
+  --reader-fg: #cfcfd6;
+  --hl-yellow: #7a5f0c;
+  --hl-green: #1b5c40;
+  --hl-blue: #1e467d;
+  --hl-pink: #7d2857;
+  --active-para: rgb(76 195 255 / 0.18);
+  color-scheme: dark;
+}
+[data-theme='forest'] {
+  --bg: #e8f0e6;
+  --surface: #f4f9f2;
+  --surface-2: #dbe8d8;
+  --fg: #1d2b1f;
+  --muted: #55705a;
+  --line: #c8dbc4;
+  --primary: #2f7d4f;
+  --primary-hover: #25663f;
+  --on-primary: #ffffff;
+  --accent-soft: #d3e8d6;
+  --danger: #b3261e;
+  --success: #1b7f4b;
+  --shadow: 0 1px 2px rgb(29 43 31 / 0.08), 0 6px 20px rgb(29 43 31 / 0.08);
+  --reader-bg: #eef5ec;
+  --reader-fg: #1f2e22;
+  --hl-yellow: #f1dd7c;
+  --hl-green: #a8d9a0;
+  --hl-blue: #aac9de;
+  --hl-pink: #e7b9c4;
+  --active-para: rgb(47 125 79 / 0.16);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --shadow-card: var(--shadow);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- safe areas + native banner space ---------- */
+:root {
+  --ad-h: 0px;
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+.safe-top {
+  padding-top: var(--sat);
+}
+.safe-x {
+  padding-left: var(--sal);
+  padding-right: var(--sar);
+}
+
+/* ---------- animations ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.anim-rise {
+  animation: rise 0.22s ease-out both;
+}
+.anim-fade {
+  animation: fade 0.18s ease-out both;
+}
+
+/* ---------- clean reader typography ---------- */
+.reader-text {
+  font-size: var(--reader-size, 19px);
+  line-height: var(--reader-lh, 1.7);
+  color: var(--reader-fg);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.reader-text.font-serif {
+  font-family: var(--font-serif);
+}
+.reader-text.font-sans {
+  font-family: var(--font-sans);
+}
+.reader-text.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: calc(var(--reader-size, 19px) * 0.9);
+}
+.reader-block {
+  margin: 0 0 0.9em;
+  padding: 0.15em 0.5em;
+  margin-left: -0.5em;
+  margin-right: -0.5em;
+  border-radius: 10px;
+  scroll-margin-top: 16px;
+  transition: background-color 0.2s ease;
+}
+.reader-block.active {
+  background: var(--active-para);
+}
+.reader-block.h1,
+.reader-block.h2,
+.reader-block.h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 1.4em;
+}
+.reader-block.h1 {
+  font-size: 1.7em;
+}
+.reader-block.h2 {
+  font-size: 1.4em;
+}
+.reader-block.h3 {
+  font-size: 1.15em;
+}
+.reader-block.li {
+  padding-left: 1.6em;
+  position: relative;
+  margin-bottom: 0.45em;
+}
+.reader-block.li.bullet::before {
+  content: '•';
+  position: absolute;
+  left: 0.55em;
+  color: var(--muted);
+}
+.page-marker {
+  font: 600 11px/1 var(--font-sans);
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 1.6em 0 0.8em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.page-marker::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+mark.hl {
+  color: inherit;
+  border-radius: 3px;
+  padding: 0.05em 0;
+}
+mark.hl-yellow {
+  background: var(--hl-yellow);
+}
+mark.hl-green {
+  background: var(--hl-green);
+}
+mark.hl-blue {
+  background: var(--hl-blue);
+}
+mark.hl-pink {
+  background: var(--hl-pink);
+}
+mark.search-hit {
+  background: #ffd54a;
+  color: #000;
+  border-radius: 3px;
+}
+
+/* ---------- pdf.js text layer (selection + search over the canvas) ---------- */
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  transform-origin: 0 0;
+  forced-color-adjust: none;
+  text-size-adjust: none;
+  opacity: 1;
+}
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+.textLayer ::selection {
+  background: rgb(79 70 229 / 0.35);
+}
+.textLayer .markedContent {
+  display: contents;
+}
+.pdf-page {
+  --total-scale-factor: 1;
+  --scale-factor: 1;
+  background: #fff;
+  box-shadow: var(--shadow);
+  position: relative;
+  margin: 0 auto 14px;
+  border-radius: 2px;
+}
+.pdf-page canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+input[type='range'] {
+  accent-color: var(--primary);
+}
