@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ReadEase</string>
+    <string name="title_activity_main">ReadEase</string>
+    <string name="package_name">com.readease.app</string>
+    <string name="custom_url_scheme">com.readease.app</string>
+    <!-- AdMob *App* ID. This is Google's official TEST app id. Replace with your real
+         ca-app-pub-XXXXXXXXXXXXXXXX~NNNNNNNNNN before publishing (see README). -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+</resources>

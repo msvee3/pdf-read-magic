@@ -14,7 +14,10 @@
     "ios": "npm run cap:sync && cap open ios",
     "predev": "node scripts/copy-assets.mjs",
     "prebuild": "node scripts/copy-assets.mjs",
-    "postinstall": "node scripts/copy-assets.mjs"
+    "postinstall": "node scripts/copy-assets.mjs",
+    "fixtures": "python3 e2e/make-fixtures.py",
+    "test:e2e": "npm run build && node e2e/smoke.cjs && node e2e/features.cjs",
+    "icons": "node scripts/make-icons.cjs && node scripts/make-native-assets.cjs"
   },
   "dependencies": {
     "@capacitor-community/admob": "^9.0.0",
@@ -52,5 +55,8 @@
     "vite": "^8.4.2",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
