@@ -52,7 +52,7 @@ export async function runOcr(
   if (!doc) throw new Error('Document not found');
   const blob = await getPdfBlob(doc);
   if (!blob) throw new Error('The original PDF is missing from storage.');
-  const pdf = await openPdf(await blob.arrayBuffer());
+  const pdf = await openPdf(await blob.arrayBuffer(), { name: doc.title, cacheKey: doc.id });
   let pageProgress = 0;
   let current = 0;
   const worker = await createOcrWorker(langs, (p) => {

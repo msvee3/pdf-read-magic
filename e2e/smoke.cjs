@@ -24,7 +24,7 @@ const FAKE_TTS = () => {
   const page = await ctx.newPage(); page.setDefaultTimeout(8000);
   const errors = [];
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.name + ' ' + e.message + ' ' + String(e.stack).slice(0, 300)));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text() + ' ' + JSON.stringify(m.location())); });
 
   await page.goto(URL);
   log('Dashboard & import');
@@ -185,15 +185,43 @@ const FAKE_TTS = () => {
     await page.locator('mark.hl-green').first().waitFor();
   });
 
-  log('Validation');
-  await step('rejects corrupt, fake and password-protected PDFs with clear messages', async () => {
+  log('Validation & passwords');
+  await step('rejects corrupt and fake PDFs with clear messages', async () => {
     await page.goto(URL + '#/library');
-    await importFile(page, ['corrupt.pdf', 'notapdf.pdf', 'protected.pdf']);
+    await importFile(page, ['corrupt.pdf', 'notapdf.pdf']);
     await page.getByText(/damaged or not a valid PDF/).waitFor({ timeout: 15000 });
-    await page.getByText(/not a valid PDF|Missing PDF header/).first().waitFor();
-    await page.getByText(/password-protected/).waitFor();
+    await page.getByText(/Missing PDF header|not a valid PDF/).first().waitFor();
     const cards = await page.locator('[data-testid=doc-card]').count();
     if (cards !== 1) throw new Error('failed imports left documents behind: ' + cards);
+  });
+  await step('password-protected PDF: wrong password, cancel, then correct password', async () => {
+    await importFile(page, 'protected.pdf');
+    const dlg = page.getByRole('dialog', { name: 'Password required' });
+    await dlg.waitFor();
+    await dlg.getByLabel('PDF password').fill('nope');
+    await dlg.getByRole('button', { name: 'Unlock' }).click();
+    await dlg.getByText('Incorrect password').waitFor();
+    await dlg.getByLabel('PDF password').fill('secret');
+    await dlg.getByRole('button', { name: 'Unlock' }).click();
+    await page.waitForFunction(() => document.querySelectorAll('[data-testid=doc-card]').length === 2, null, { timeout: 15000 });
+    await page.screenshot({ path: `${shots}/13-protected-imported.png` });
+  });
+  await step('cancelling the password prompt imports nothing', async () => {
+    await importFile(page, 'protected.pdf');
+    const dlg = page.getByRole('dialog', { name: 'Password required' });
+    await dlg.waitFor();
+    await dlg.getByRole('button', { name: 'Cancel' }).click();
+    await page.getByText(/no password was entered/).waitFor();
+    const cards = await page.locator('[data-testid=doc-card]').count();
+    if (cards !== 2) throw new Error('cancelled import left a document: ' + cards);
+  });
+  await step('protected document opens in PDF mode (password remembered this session)', async () => {
+    await page.locator('[data-testid=doc-card]', { hasText: '2 p.' }).first().locator('a').click();
+    await page.locator('[data-testid=reader]').waitFor();
+    await page.getByRole('radio', { name: /PDF/ }).click();
+    await page.locator('.pdf-page canvas').first().waitFor({ timeout: 15000 });
+    if (await page.getByRole('dialog', { name: 'Password required' }).count()) throw new Error('asked for the password again');
+    await page.getByRole('button', { name: 'Back to library' }).click();
   });
 
   log('Stats & settings');
@@ -213,9 +241,12 @@ const FAKE_TTS = () => {
   });
   await step('delete a document removes its data', async () => {
     await page.goto(URL + '#/library');
-    await page.getByRole('button', { name: /Options for/ }).first().click();
-    await page.getByRole('button', { name: 'Delete document' }).click();
-    await page.getByRole('button', { name: 'Delete', exact: true }).click();
+    for (let i = 0; i < 2; i++) {
+      await page.getByRole('button', { name: /Options for/ }).first().click();
+      await page.getByRole('button', { name: 'Delete document' }).click();
+      await page.getByRole('button', { name: 'Delete', exact: true }).click();
+      await page.waitForTimeout(300);
+    }
     await page.getByText('Your library is empty').waitFor();
     const left = await page.evaluate(async () => {
       const dbs = await indexedDB.databases(); const out = {};

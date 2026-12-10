@@ -2,6 +2,7 @@ import { BarChart3, Bookmark, Home as HomeIcon, Library as LibraryIcon, Settings
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Logo, Toasts, cx } from '@/components/ui';
+import { PasswordDialog } from '@/components/PasswordDialog';
 import { FullPlayer, MiniPlayer } from '@/features/tts/Player';
 import { ads, useAds } from '@/services/ads';
 import { initBackButton } from '@/services/platform/native';
@@ -177,6 +178,7 @@ export default function App() {
         </div>
       )}
       <FullPlayer open={full} onClose={() => setFull(false)} />
+      <PasswordDialog />
       <Toasts />
       {!isNative() && <UpdatePrompt />}
     </div>

@@ -13,7 +13,7 @@ One React codebase ships as a **responsive web app, an installable PWA, and Andr
 ## Features
 | Area | What you get |
 |---|---|
-| Import | Native picker / `<input>` / drag-and-drop, multi-file, progress, validation (magic bytes, size limit 600 MB), corrupt & password-protected detection, original PDF kept byte-for-byte |
+| Import | Native picker / `<input>` / drag-and-drop, multi-file, progress, validation (magic bytes, size limit 600 MB), corrupt-file detection, password prompt for protected PDFs, original PDF kept byte-for-byte |
 | Original mode | Virtualised canvas rendering (only visible pages mounted), selectable text layer, zoom, thumbnails, go-to-page, fullscreen |
 | Clean mode | Text → readable paragraphs; headings (by font size) and chapter names, lists, de-hyphenation, 2-column ordering, repeated header/footer removal (only when confident), page markers, themes (light / dark / sepia), font, size, spacing, width |
 | Text-to-speech | Play/pause/stop, prev/next/repeat paragraph, 0.5×–2× speed, voice + language pickers, current-paragraph highlight, auto-scroll, read selected text, mini + full player. Separate **web** (`SpeechSynthesis`) and **native** (Capacitor TTS plugin) adapters |
@@ -140,7 +140,7 @@ npm run test:e2e     # builds, then drives a real Chromium: import, reader, high
 ## Known limitations
 * **Not verified on devices in this repo's CI/dev sandbox:** the Android/iOS projects are generated, configured and synced, but the native builds, real ad delivery, UMP forms, ATT and native TTS behaviour need a machine with the Android SDK / Xcode and a real device. Test with the bundled Google test IDs first.
 * Native TTS plays through the platform speech engine; continuing while the screen is off is configured for iOS (`UIBackgroundModes=audio`, playback category). Android lock-screen media controls / a foreground service are **not** implemented by the TTS plugin – add a media-session plugin if you need them.
-* Password-protected PDFs are detected and rejected with a clear message (no password prompt yet).
+* Password-protected PDFs prompt for the password (kept in memory for the session only, never stored). Note the text extracted from them is stored unencrypted in the local database like any other document – use device encryption / a screen lock if that matters.
 * Highlights live in Clean mode; Original mode offers search/selection but does not draw highlights on the canvas.
 * OCR languages other than English download a language pack once from the Tesseract CDN (no document data is sent).
 * Backups are built in memory – very large libraries (multi-GB) may exceed device memory.

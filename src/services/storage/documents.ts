@@ -1,6 +1,7 @@
 import type { Block, DocRecord, PageRecord } from '@/types';
 import { db, guardQuota } from './db';
 import { storeFor } from './fileStore';
+import { forgetPassword } from '../pdf/pdfjs';
 import { buildBlocks, countWords, type PageInput } from '../pdf/cleanText';
 
 export async function listDocs(): Promise<DocRecord[]> {
@@ -21,6 +22,7 @@ export async function updateDoc(id: string, patch: Partial<DocRecord>): Promise<
 
 /** Delete a document together with every piece of data associated with it. */
 export async function deleteDoc(id: string): Promise<void> {
+  forgetPassword(id);
   const doc = await db.docs.get(id);
   if (doc) await storeFor(doc.storage).remove(id);
   await db.transaction(

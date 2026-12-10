@@ -205,7 +205,7 @@ export default function Reader() {
       try {
         const blob = await getPdfBlob(d);
         if (!blob) throw new Error('The original PDF is missing from local storage.');
-        const p = await openPdf(await blob.arrayBuffer());
+        const p = await openPdf(await blob.arrayBuffer(), { name: d.title, cacheKey: d.id });
         setPdf(p);
         return p;
       } catch (e) {

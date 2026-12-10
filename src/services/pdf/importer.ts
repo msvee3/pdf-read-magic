@@ -40,8 +40,8 @@ export async function importPdf(
   if (!v.ok) throw new Error(v.reason);
 
   const buffer = await file.arrayBuffer();
-  const pdf = await openPdf(buffer);
   const id = uid();
+  const pdf = await openPdf(buffer, { name, cacheKey: id });
   const store = defaultStore();
 
   try {
