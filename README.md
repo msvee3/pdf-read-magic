@@ -1,550 +1,146 @@
-# pdf-read-magic
-# PROJECT: ReadEase – Smart Offline PDF Reader with AdMob Monetization
-
-Act as a senior React developer, Capacitor mobile developer, UI/UX designer and mobile monetization engineer.
-
-Build a production-ready application called **ReadEase**.
-
-The application must convert uploaded PDF documents into clean, accessible, user-friendly reading experiences with text-to-speech, bookmarks, highlights, notes, OCR and offline support.
-
-The same codebase must work as:
-1. Responsive web application.
-2. Installable PWA.
-3. Android application using Capacitor.
-4. iOS application using Capacitor.
-
-The Android and iOS applications must support Google AdMob monetization.
-
----
-
-## 1. NON-NEGOTIABLE REQUIREMENTS
-
-- One shared React codebase.
-- No authentication.
-- No user registration.
-- No backend.
-- No cloud database.
-- No mandatory AI.
-- No automatic document uploads.
-- All document data must remain on the user's device.
-- Core reading functionality must work offline.
-- AdMob integration must be native and platform-aware.
-- Never display ads that obstruct reading or audio controls.
-
-## 2. LATEST STABLE TECHNOLOGY STACK
-
-Use the latest compatible stable releases available when development begins.
-
-Do not blindly install outdated versions or use deprecated APIs.
-
-Core:
-- React
-- TypeScript
-- Vite 8 or latest stable compatible release
-- Tailwind CSS 4
-- Lucide React
-
-Mobile:
-- Capacitor 9
-- @capacitor/core
-- @capacitor/cli
-- @capacitor/android
-- @capacitor/ios
-
-PDF:
-- pdfjs-dist 6.x or latest stable
-- PDF.js worker configuration
-- PDF.js text extraction and rendering
-
-OCR:
-- Tesseract.js 7.x or latest stable compatible release.
-- Local WebAssembly OCR processing.
-
-Storage:
-- Dexie.js 4.x for IndexedDB.
-- Capacitor Filesystem for native files.
-- SQLite through a suitable maintained Capacitor plugin if structured native persistence is required.
-
-Audio:
-- Web Speech API for browsers.
-- Native TTS through a maintained Capacitor-compatible plugin.
-
-PWA:
-- Service worker.
-- Web app manifest.
-- Appropriate offline caching.
-
-Monetization:
-- @capacitor-community/admob 9.x compatible with Capacitor 9.
-- Google Mobile Ads SDK.
-- Google User Messaging Platform (UMP).
-
-IMPORTANT:
-Check package compatibility, peer dependencies, release status and maintenance before installing. Pin tested versions in the lockfile. Do not use beta, alpha or deprecated packages in production without justification.
-
-## 3. APPLICATION UI AND DESIGN
-
-Create a premium, modern and minimal reading experience.
-
-Design references:
-- Kindle.
-- Apple Books.
-- Google Play Books.
-- Modern productivity applications.
-
-Design requirements:
-- Responsive desktop and mobile layouts.
-- Modern typography.
-- Consistent spacing.
-- Rounded cards.
-- Subtle shadows.
-- Minimal navigation.
-- Light mode.
-- Dark mode.
-- Sepia reading mode.
-- Smooth transitions.
-- Accessible colors and controls.
-
-Use reusable components and a consistent design system.
-
-## 4. HOME DASHBOARD
-
-Implement:
-
-- Application logo and name.
-- Upload PDF button.
-- Recently opened documents.
-- Continue reading.
-- Document library.
-- Search documents.
-- Reading progress.
-- Reading statistics.
-- Bookmarks shortcut.
-- Settings shortcut.
-
-Provide a beautiful empty state for first-time users.
-
-## 5. PDF UPLOAD AND PROCESSING
-
-Allow users to:
-
-- Import PDFs from their devices.
-- Drag and drop files on desktop.
-- Import multiple PDFs.
-- Display file processing progress.
-- Validate PDF files.
-- Handle large documents.
-- Preserve original PDFs.
-
-Process documents locally.
-
-Detect whether a PDF contains selectable text or scanned images.
-
-Never silently discard original document content.
-
-## 6. PDF READING EXPERIENCE
-
-Implement two reading modes.
-
-### Original PDF mode
-
-- PDF rendering.
-- Page navigation.
-- Zoom.
-- Search.
-- Thumbnails.
-- Fullscreen.
-- Page indicators.
-
-### Clean reading mode
-
-- Extract PDF text.
-- Reorganize content into readable HTML.
-- Detect headings and paragraphs.
-- Improve spacing and typography.
-- Preserve lists.
-- Preserve basic formatting.
-- Detect chapters and sections.
-- Maintain original page references.
-- Remove repetitive headers and footers only when confidently detected.
-
-Allow users to switch between both modes.
-
-## 7. TEXT-TO-SPEECH
-
-Build a complete TTS experience.
-
-Features:
-
-- Play and pause.
-- Stop.
-- Previous paragraph.
-- Next paragraph.
-- Repeat paragraph.
-- Adjustable speed from 0.5x to 2x.
-- Voice selection.
-- Language selection where supported.
-- Current paragraph highlighting.
-- Auto-scroll.
-- Read selected text.
-- Resume playback.
-- Floating audio player.
-- Full audio player.
-
-Implement separate web and native TTS adapters.
-
-For Android and iOS:
-- Integrate native speech engines.
-- Support background playback where technically supported.
-- Handle interruptions.
-- Handle audio focus.
-- Provide lock-screen controls if supported by the selected native audio implementation.
-
-Do not claim background audio support solely through browser SpeechSynthesis.
-
-## 8. OCR
-
-Use Tesseract.js for local OCR.
-
-Requirements:
-- Detect scanned PDFs.
-- Convert PDF pages into images using PDF.js.
-- Recognize text locally.
-- Show progress.
-- Support English initially.
-- Allow additional languages.
-- Cache OCR output locally.
-- Allow cancellation.
-- Never upload documents to external OCR services.
-
-## 9. LOCAL STORAGE
-
-Use Dexie.js and IndexedDB for the web application.
-
-Use Capacitor-compatible local file storage and database persistence on mobile.
-
-Store:
-- Original documents.
-- Extracted text.
-- OCR output.
-- Reading progress.
-- Bookmarks.
-- Notes.
-- Highlights.
-- User preferences.
-- TTS preferences.
-
-Requirements:
-- Handle storage quota errors.
-- Avoid localStorage for large files.
-- Support local backup and restore.
-- Support deleting documents and associated data.
-- Keep data local.
-- Do not introduce cloud synchronization.
-
-## 10. BOOKMARKS AND PRODUCTIVITY
-
-Implement:
-
-- Page bookmarks.
-- Paragraph bookmarks.
-- Text highlighting.
-- Personal notes.
-- Reading history.
-- Reading goals.
-- Reading statistics.
-- Search within documents.
-- Chapter navigation.
-- Continue reading.
-- Export notes.
-- Export highlighted text.
-
-## 11. GOOGLE ADMOB MONETIZATION
-
-Integrate Google AdMob using:
-
-@capacitor-community/admob
-
-Use the version compatible with Capacitor 9.
-
-AdMob is intended for Android and iOS native applications.
-
-Do not attempt to load the native AdMob SDK in the normal web browser.
-
-### A. Banner advertisements
-
-Display banner advertisements in appropriate areas:
-
-- Home dashboard.
-- Document library.
-- Bookmarks screen.
-- Non-reading utility screens.
-
-Rules:
-- Do not display banners over PDF content.
-- Do not cover navigation or important controls.
-- Do not place ads beside TTS playback controls.
-- Account for the native banner's occupied screen area.
-- Respect safe areas and responsive layouts.
-- Allow the layout to adjust when banners appear or disappear.
-
-### B. Interstitial advertisements
-
-Use full-screen advertisements only at appropriate natural breaks.
-
-Possible placements:
-- After completing a document.
-- After returning to the library.
-- Between separate reading sessions.
-
-Rules:
-- Never show ads immediately after PDF upload.
-- Never interrupt active reading.
-- Never interrupt TTS playback.
-- Never show an ad on every page change.
-- Apply frequency caps.
-- Respect app lifecycle events.
-- Preload advertisements.
-- Handle failed ad requests gracefully.
-
-### C. Rewarded advertisements
-
-Optionally implement rewarded ads.
-
-Examples:
-- Let users voluntarily watch an ad to unlock a temporary premium voice feature.
-- Offer optional additional customization.
-- Unlock a temporary bonus feature.
-
-Rules:
-- Rewards must be clearly explained.
-- Never make basic PDF reading dependent on ads.
-- Never force users to watch rewarded advertisements.
-- Grant rewards only after the SDK confirms successful completion.
-
-### D. AdMob consent and privacy
-
-Integrate Google's User Messaging Platform (UMP).
-
-Implement:
-- Consent information update on every app launch.
-- Display consent forms when required.
-- Initialize AdMob only when consent permits ad requests.
-- Provide privacy options where required.
-- Respect regional privacy requirements.
-- Implement iOS App Tracking Transparency where applicable.
-- Avoid requesting unnecessary permissions.
-- Never transmit PDF contents, notes or reading history to advertising services.
-
-Follow current Google AdMob, Google Play and Apple App Store policies.
-
-### E. Development and testing
-
-During development:
-
-- Use Google's official test ad unit IDs.
-- Configure test devices.
-- Never click live advertisements during testing.
-- Keep test and production ad IDs separate.
-- Use environment-specific configuration.
-- Do not hardcode real ad unit IDs in source code.
-
-Create placeholders for:
-- AdMob Android App ID.
-- AdMob iOS App ID.
-- Android banner ID.
-- Android interstitial ID.
-- Android rewarded ID.
-- iOS banner ID.
-- iOS interstitial ID.
-- iOS rewarded ID.
-
-Provide instructions for replacing placeholders with actual AdMob IDs.
-
-### F. Web monetization
-
-Do not show native AdMob advertisements on the web version.
-
-Keep the web version ad-free initially.
-
-If web monetization is introduced later, evaluate a separate compliant web advertising solution.
-
-## 12. CAPACITOR INTEGRATION
-
-Build and configure:
-
-- Android.
-- iOS.
-- Native file picker.
-- Filesystem.
-- Native sharing.
-- Native TTS.
-- AdMob.
-- Consent management.
-- Back button handling.
-- Status bar.
-- Splash screen.
-- Safe areas.
-- App icons.
-- Offline functionality.
-
-Use platform detection and service adapters.
-
-Maintain the same application logic across platforms.
-
-## 13. PWA AND OFFLINE FUNCTIONALITY
-
-Implement:
-- Installable PWA.
-- Service worker.
-- Offline application shell.
-- Local asset caching.
-- Appropriate cache invalidation.
-- Persistent local document storage.
-
-Do not indiscriminately cache private document content in service worker caches.
-
-The core application must remain usable without internet access after installation.
-
-AdMob advertisements may naturally require internet access.
-
-## 14. SECURITY AND PRIVACY
-
-- No authentication.
-- No backend.
-- No external document processing.
-- No automatic cloud uploads.
-- No analytics that transmit document contents.
-- No unnecessary permissions.
-- Safe handling of imported PDFs.
-- Sanitize extracted content before rendering.
-- Validate imported files.
-- Protect against unsafe HTML and script injection.
-
-## 15. PROJECT STRUCTURE
-
-Use a modular architecture.
-
-Suggested structure:
-
+# ReadEase – smart offline PDF reader
+
+ReadEase turns PDFs into a clean, comfortable reading experience with **text-to-speech, OCR, bookmarks, highlights, notes and reading stats** – all on-device.
+One React codebase ships as a **responsive web app, an installable PWA, and Android + iOS apps (Capacitor)**. Native builds support **Google AdMob** (with UMP consent); the web version is ad-free.
+
+* No accounts, no backend, no cloud, no mandatory AI. Documents never leave the device.
+* Core reading works fully offline (OCR engine and English language data are bundled).
+* The original product brief is kept in [`docs/SPEC.md`](docs/SPEC.md).
+
+## Contents
+1. [Features](#features) · 2. [Tech stack](#tech-stack) · 3. [Getting started](#getting-started) · 4. [Project structure](#project-structure) · 5. [How it works](#how-it-works) · 6. [Ads (AdMob + UMP)](#ads-admob--ump) · 7. [Android build](#android-build-apkaab) · 8. [iOS build](#ios-build) · 9. [PWA](#pwa--offline) · 10. [Testing](#testing) · 11. [Known limitations](#known-limitations)
+
+## Features
+| Area | What you get |
+|---|---|
+| Import | Native picker / `<input>` / drag-and-drop, multi-file, progress, validation (magic bytes, size limit 600 MB), corrupt-file detection, password prompt for protected PDFs, original PDF kept byte-for-byte |
+| Original mode | Virtualised canvas rendering (only visible pages mounted), selectable text layer, zoom, thumbnails, go-to-page, fullscreen |
+| Clean mode | Text → readable paragraphs; headings (by font size) and chapter names, lists, de-hyphenation, 2-column ordering, repeated header/footer removal (only when confident), page markers, themes (light / dark / sepia), font, size, spacing, width |
+| Text-to-speech | Play/pause/stop, prev/next/repeat paragraph, 0.5×–2× speed, voice + language pickers, current-paragraph highlight, auto-scroll, read selected text, mini + full player. Separate **web** (`SpeechSynthesis`) and **native** (Capacitor TTS plugin) adapters |
+| OCR | Tesseract.js (WASM) in a worker, local assets, progress + cancel, per-page cache, English bundled, extra languages on demand |
+| Library | Search (titles + full text), continue reading, recents, sort, progress, delete-with-all-data |
+| Productivity | Page & paragraph bookmarks, 4-colour highlights, notes, search in document, chapter navigation, goals, streaks, 7-day chart, Markdown export of notes/highlights, backup & restore (.zip) |
+| Monetisation (native) | Adaptive banners on non-reading screens, frequency-capped interstitials at natural breaks, optional rewarded ad, UMP consent on every launch, iOS ATT |
+
+## Tech stack
+Versions are pinned in `package-lock.json` (verified to resolve and build together):
+
+React 19 · TypeScript 7 · Vite 8 · Tailwind CSS 4 · Lucide · Zustand · React Router 7 (hash routing – works on static hosts and in WebViews) · pdfjs-dist 6 · Tesseract.js 7 · Dexie 4 (IndexedDB) · fflate (backup zips) · vite-plugin-pwa 2 · Capacitor 9 (`core`, `cli`, `android`, `ios`, `app`, `filesystem`, `share`, `status-bar`, `splash-screen`) · `@capacitor-community/admob` 9 · `@capacitor-community/text-to-speech` 8 · `@capawesome/capacitor-file-picker` 8 · Vitest 5.
+
+> The Capacitor 9 CLI requires **Node ≥ 24**.
+
+## Getting started
+```bash
+npm install            # also copies OCR + pdf.js runtime assets into public/ (postinstall)
+npm run dev            # http://localhost:5173
+npm test               # unit tests (Vitest)
+npm run typecheck
+npm run build          # production web build in dist/ (PWA + service worker)
+npm run preview        # serve the production build
+```
+
+## Project structure
+```
 src/
-  components/
-  pages/
-  features/
-    dashboard/
-    pdf-upload/
-    pdf-reader/
-    clean-reader/
-    tts/
-    bookmarks/
-    notes/
-    highlights/
-    ocr/
-    settings/
-    monetization/
+  components/        design system (Button, Card, Dialog, Toggle, Progress, …)
+  pages/             Home, Library, Saved, Stats, Settings, Reader
+  features/          reader/ (PdfView, CleanView, panel, typography), tts/ (players),
+                     ocr/ (dialog), library/ (cards, menus, import queue)
   services/
-    pdf/
-    storage/
-    audio/
-    ocr/
-    ads/
-    platform/
-  hooks/
-  utils/
-  types/
-  styles/
+    pdf/             pdf.js setup, validation, extraction, layout → lines, clean-text builder, importer
+    storage/         Dexie schema, file store (IndexedDB | native filesystem), backup, export, productivity
+    audio/           TtsAdapter, web + native adapters, paragraph-queue controller
+    ocr/             Tesseract worker + language list
+    ads/             AdMob adapters, config (test vs production IDs), interstitial policy
+    platform/        platform detection, native glue (status bar, back button, share), file picker
+  state/             Zustand stores (prefs, imports, tts, toasts, overlays)
+  hooks/ utils/ types/ styles/
+android/  ios/       Capacitor native projects
+public/              icons; ocr/ and pdfjs/ are generated by scripts/copy-assets.mjs
+scripts/             asset copying + icon generation
+e2e/                 Playwright end-to-end scripts + fixture generator
+```
 
-android/
-ios/
-public/
+## How it works
+* **Import** – validate → open with pdf.js → per page extract positioned text items → group into rows/runs (2-column aware) → store lines. Pages with < 25 characters are flagged as scanned; the document is classified `text` / `mixed` / `scanned`. A final pass builds the clean-reading *blocks* (headings, paragraphs, lists).
+* **Storage** – IndexedDB through Dexie: documents, pages, blocks, bookmarks, highlights, notes, sessions, preferences. PDF bytes live in an IndexedDB blob table on the web and in the app-private Capacitor filesystem on Android/iOS. Quota errors surface as a friendly message and half-imported documents are rolled back. Deleting a document removes every associated record and file.
+* **Safety** – extracted text is normalised (control/bidi/zero-width characters removed) and rendered only as React text nodes (never `innerHTML`); pdf.js runs with XFA/eval disabled; the service worker caches the app shell and engine assets only – **never documents**.
+* **TTS** – `TtsController` is platform-agnostic (queue, index, rate, restart-on-change) over a `TtsAdapter`. Native engines have no pause primitive, so pause stops and resume restarts the current paragraph.
+* **OCR** – pages are rendered with pdf.js, recognised by Tesseract.js (worker, WASM and English data served from `/ocr`), cached as `source: "ocr"` pages and merged into the clean text. Cancel terminates the worker immediately; finished pages are kept.
 
-## 16. DEVELOPMENT PHASES
+## Ads (AdMob + UMP)
+Ads exist **only in the Android/iOS apps**. The SDK is never loaded on the web (`NoopAdsAdapter`).
 
-Implement incrementally.
+**Flow on every launch** (`src/services/ads/adapters.ts`): `requestConsentInfo` → show the UMP form if required → iOS ATT prompt (if undetermined) → `AdMob.initialize` **only if `canRequestAds`**.
 
-Phase 1: Project setup and design system.
+**Placement rules**
+* Banners: Home, Library, Saved, Stats, Settings only. Never in the reader, never while audio is active, hidden while a dialog is open. The WebView layout reserves the banner height through the `--ad-h` CSS variable (bottom navigation sits above the banner).
+* Interstitials (`policy.ts`, unit-tested): only when returning from the reader to the library; never while reading or listening, never within 3 min of an import or 2 min of app start; ≥ 5 min apart; ≤ 3 per session and ≤ 6 per day; "library return" needs ≥ 4 min of reading since the last ad; preloaded with back-off on failure.
+* Rewarded (Settings → Bonus, native only): optional, explained, reward (24 h of two bonus themes) granted **only** after the SDK reports `Rewarded`.
+* No PDF contents, notes or history are ever passed to the ad SDK.
 
-Phase 2: Dashboard and document import.
+### Test vs production IDs
+* Development builds, and any build without `VITE_ADS_MODE=production`, use **Google's official test ad units** and test App IDs.
+* Production unit IDs are read from env (never hard-coded). Copy `.env.example` → `.env.production.local`:
 
-Phase 3: PDF rendering and text extraction.
+```ini
+VITE_ADS_MODE=production
+VITE_ADMOB_ANDROID_BANNER_ID=ca-app-pub-XXXXXXXXXXXXXXXX/NNNNNNNNNN
+VITE_ADMOB_ANDROID_INTERSTITIAL_ID=…
+VITE_ADMOB_ANDROID_REWARDED_ID=…
+VITE_ADMOB_IOS_BANNER_ID=…
+VITE_ADMOB_IOS_INTERSTITIAL_ID=…
+VITE_ADMOB_IOS_REWARDED_ID=…
+VITE_ADMOB_TEST_DEVICES=HASHED_DEVICE_ID_1,HASHED_DEVICE_ID_2   # optional
+```
+A missing/malformed ID disables that format (it never falls back to another unit).
 
-Phase 4: Clean reading mode.
+### Production ad configuration – checklist
+1. In AdMob create the Android and iOS apps and the banner / interstitial / rewarded units.
+2. **Android App ID** → `android/app/src/main/res/values/strings.xml` → `admob_app_id` (currently Google's test ID `ca-app-pub-3940256099942544~3347511713`).
+3. **iOS App ID** → `ios/App/App/Info.plist` → `GADApplicationIdentifier` (currently the test ID `…~1458002511`).
+4. Put the six unit IDs in `.env.production.local` (above) and set `VITE_ADS_MODE=production`.
+5. In AdMob → Privacy & messaging, create and publish the **GDPR / US-state / ATT** messages and link them to both apps (UMP shows them automatically).
+6. Complete app-ads.txt, the Play *Data safety* form (Advertising ID, device identifiers) and the App Store privacy labels / ATT purpose string (`NSUserTrackingUsageDescription` is already present – adjust the wording).
+7. Rebuild: `npm run cap:sync`. **Never click live ads while testing** – register your devices as test devices.
 
-Phase 5: Text-to-Speech.
+## Android build (APK/AAB)
+Requirements: Node ≥ 24, JDK 21, Android Studio (or the Android SDK command-line tools).
+```bash
+npm install
+npm run cap:sync                    # web build + copy into android/
+npm run android                     # opens Android Studio
+# or from the command line
+cd android
+./gradlew assembleDebug             # app/build/outputs/apk/debug/app-debug.apk
+./gradlew bundleRelease             # app/build/outputs/bundle/release/app-release.aab
+```
+Release signing: create a keystore (`keytool -genkey -v -keystore readease.jks -alias readease -keyalg RSA -keysize 2048 -validity 10000`), add a `signingConfigs.release` block to `android/app/build.gradle` (read passwords from `~/.gradle/gradle.properties`, never commit them) or sign the bundle in Android Studio (*Build → Generate Signed Bundle*). Change `applicationId`/`appId` (`com.readease.app`) in `capacitor.config.ts` and `android/app/build.gradle` to your own before publishing.
 
-Phase 6: IndexedDB and local persistence.
+## iOS build
+Requirements: macOS, Xcode 16+ (Capacitor 9 uses Swift Package Manager – no CocoaPods).
+```bash
+npm install
+npm run cap:sync
+npm run ios                         # opens ios/App in Xcode
+```
+In Xcode: select the *App* target → set your **Team** and a unique **Bundle Identifier**, confirm *Background Modes → Audio* is on (already in `Info.plist`), then *Product → Archive → Distribute App*. Before release replace the AdMob iOS App ID (see above) and review the ATT text.
 
-Phase 7: Notes, bookmarks and highlights.
+## PWA & offline
+`vite-plugin-pwa` precaches the app shell; the OCR engine, English data, pdf.js worker and fonts use a runtime *CacheFirst* cache the first time they are needed. Documents are stored in IndexedDB, never in the service-worker cache. After the first visit the installed app works with no connection. Updates are announced with an *Update* prompt.
 
-Phase 8: OCR.
+## Testing
+```bash
+npm test             # 30+ unit tests: clean-text builder, layout/columns, TTS controller, ad policy + config, export, search
+npm run fixtures     # generates sample / scanned / protected / corrupt / 150-page PDFs (needs python3 + reportlab + Pillow)
+npm run test:e2e     # builds, then drives a real Chromium: import, reader, highlights, notes, TTS (mocked speech engine),
+                     # original mode, persistence, export, backup/restore, error handling, delete, OCR, offline PWA
+```
 
-Phase 9: PWA and offline functionality.
-
-Phase 10: Capacitor Android and iOS integration.
-
-Phase 11: AdMob and UMP integration.
-
-Phase 12: Testing and optimization.
-
-Do not implement monetization before the basic reading experience works.
-
-## 17. QUALITY ASSURANCE
-
-Test:
-
-- Small PDFs.
-- Large PDFs.
-- Scanned PDFs.
-- Multi-page documents.
-- Corrupted PDFs.
-- Password-protected PDFs.
-- Offline operation.
-- Document persistence.
-- TTS functionality.
-- Audio interruptions.
-- Reading progress restoration.
-- Ad loading failures.
-- Consent handling.
-- Android navigation.
-- Different screen sizes.
-
-Ensure advertisements never obstruct essential application functionality.
-
-## 18. FINAL DELIVERABLES
-
-Deliver:
-
-1. Complete source code.
-2. Responsive web application.
-3. Installable PWA.
-4. Capacitor Android project.
-5. Capacitor iOS project.
-6. Working PDF reader.
-7. Clean reading mode.
-8. Working TTS.
-9. Local OCR.
-10. Local document database.
-11. Bookmarks and notes.
-12. AdMob integration.
-13. UMP consent implementation.
-14. Test ad configuration.
-15. Production ad configuration instructions.
-16. README documentation.
-17. Android APK/AAB build instructions.
-18. iOS build instructions.
-
-IMPORTANT:
-
-Do not create a static mockup.
-
-Implement real functionality.
-
-Do not add a backend, authentication, cloud storage or mandatory AI.
-
-Do not use outdated packages or deprecated APIs.
-
-Use the latest compatible stable versions and verify compatibility before installation.
-
-Build and test each development phase before moving forward.
-
-Begin with Phase 1 and continue incrementally until the complete application is functional.
+## Known limitations
+* **Not verified on devices in this repo's CI/dev sandbox:** the Android/iOS projects are generated, configured and synced, but the native builds, real ad delivery, UMP forms, ATT and native TTS behaviour need a machine with the Android SDK / Xcode and a real device. Test with the bundled Google test IDs first.
+* Native TTS plays through the platform speech engine; continuing while the screen is off is configured for iOS (`UIBackgroundModes=audio`, playback category). Android lock-screen media controls / a foreground service are **not** implemented by the TTS plugin – add a media-session plugin if you need them.
+* Password-protected PDFs prompt for the password (kept in memory for the session only, never stored). Note the text extracted from them is stored unencrypted in the local database like any other document – use device encryption / a screen lock if that matters.
+* Highlights live in Clean mode; Original mode offers search/selection but does not draw highlights on the canvas.
+* OCR languages other than English download a language pack once from the Tesseract CDN (no document data is sent).
+* Backups are built in memory – very large libraries (multi-GB) may exceed device memory.

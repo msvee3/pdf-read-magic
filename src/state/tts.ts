@@ -1,0 +1,78 @@
+import { create } from 'zustand';
+import type { Block } from '@/types';
+import { TtsController, type Paragraph, type TtsSnapshot } from '@/services/audio/controller';
+import { getTtsAdapter, type VoiceInfo } from '@/services/audio';
+import { ads } from '@/services/ads';
+import { usePrefs } from './prefs';
+
+export const ttsController = new TtsController(getTtsAdapter());
+
+interface TtsStore {
+  snap: TtsSnapshot;
+  docId: string | null;
+  title: string;
+  /** block index + page for each queued paragraph (selection reads have ref -1) */
+  refs: { blockIdx: number; page: number }[];
+  voices: VoiceInfo[];
+  supported: boolean;
+  /** convenience: block currently being read, or null */
+  currentBlock: number | null;
+  currentPage: number | null;
+  currentText: string;
+  loadVoices: () => Promise<void>;
+  readDocument: (docId: string, title: string, blocks: Block[], startBlock: number) => Promise<void>;
+  readText: (text: string) => Promise<void>;
+}
+
+export const useTts = create<TtsStore>((set, get) => ({
+  snap: ttsController.snapshot(),
+  docId: null,
+  title: '',
+  refs: [],
+  voices: [],
+  supported: getTtsAdapter().isSupported(),
+  currentBlock: null,
+  currentPage: null,
+  currentText: '',
+  loadVoices: async () => {
+    const voices = await getTtsAdapter().getVoices();
+    set({ voices });
+  },
+  readDocument: async (docId, title, blocks, startBlock) => {
+    const queue: Paragraph[] = blocks.filter((b) => b.text.trim()).map((b) => ({ text: b.text, ref: b.idx }));
+    if (queue.length === 0) return;
+    let start = queue.findIndex((p) => p.ref >= startBlock);
+    if (start < 0) start = 0;
+    const { tts } = usePrefs.getState();
+    ttsController.rate = tts.rate;
+    ttsController.voiceId = tts.voiceId;
+    ttsController.lang = tts.lang;
+    set({
+      docId,
+      title,
+      refs: queue.map((p) => ({ blockIdx: p.ref, page: blocks[p.ref]?.page ?? 1 })),
+    });
+    await ttsController.play(start, queue);
+  },
+  readText: async (text) => {
+    const { tts } = usePrefs.getState();
+    ttsController.rate = tts.rate;
+    ttsController.voiceId = tts.voiceId;
+    ttsController.lang = tts.lang;
+    set({ docId: null, title: 'Selected text', refs: [{ blockIdx: -1, page: get().currentPage ?? 1 }] });
+    await ttsController.play(0, [{ text, ref: -1 }]);
+  },
+}));
+
+ttsController.subscribe((snap) => {
+  const s = useTts.getState();
+  const ref = s.refs[snap.index];
+  const q = ttsController.current;
+  useTts.setState({
+    snap,
+    currentBlock: snap.state === 'idle' ? null : ref && ref.blockIdx >= 0 ? ref.blockIdx : null,
+    currentPage: snap.state === 'idle' ? null : (ref?.page ?? null),
+    currentText: snap.state === 'idle' ? '' : (q?.text ?? ''),
+  });
+  ads.ctx.ttsActive = snap.state === 'playing' || snap.state === 'paused';
+});
