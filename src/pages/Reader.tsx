@@ -16,6 +16,7 @@ import { FullPlayer, MiniPlayer } from '@/features/tts/Player';
 import { useLive } from '@/hooks/useLive';
 import { ads } from '@/services/ads';
 import { openPdf } from '@/services/pdf/pdfjs';
+import { marksLookMissing } from '@/services/pdf/tamil';
 import { db } from '@/services/storage/db';
 import { getBlocks, getPdfBlob, updateDoc } from '@/services/storage/documents';
 import {
@@ -74,6 +75,7 @@ export default function Reader() {
   const nav = useNavigate();
   const [search] = useSearchParams();
   const prefs = usePrefs((s) => s.prefs);
+  const setPrefs = usePrefs((s) => s.setPrefs);
   const ttsPrefs = usePrefs((s) => s.tts);
 
   const doc = useLive(() => db.docs.get(id), [id], undefined);
@@ -370,6 +372,8 @@ export default function Reader() {
   const bookmarkedBlocks = useMemo(() => new Set(bookmarks.filter((b) => b.blockIdx !== undefined).map((b) => b.blockIdx!)), [bookmarks]);
   const notedBlocks = useMemo(() => new Set(notes.filter((n) => n.blockIdx !== undefined).map((n) => n.blockIdx!)), [notes]);
   const sizes = useMemo(() => (doc?.pageSizes?.length ? doc.pageSizes.map(([w, h]) => ({ w, h })) : []), [doc]);
+  // Tamil PDFs whose text layer lost letter marks (தி, கி …): only OCR can restore them.
+  const marksMissing = useMemo(() => !!blocks && marksLookMissing(blocks.map((b) => b.text)), [blocks]);
 
   if (doc === undefined || mode === null || blocks === null) {
     return <div className="flex h-full items-center justify-center text-muted">Opening…</div>;
@@ -438,6 +442,24 @@ export default function Reader() {
                 </div>
               ) : (
                 <>
+                  {marksMissing && (
+                    <div className="mb-6 rounded-2xl bg-accent-soft p-4 font-sans text-sm" role="note">
+                      <strong className="block">Some Tamil letters are missing marks (like தி, நி, கி)</strong>
+                      <span className="mt-1 block text-muted">
+                        This PDF does not contain them in its text, so they cannot be shown or read aloud. Re-reading the pages with OCR gives the correct text.
+                      </span>
+                      <Button
+                        size="sm"
+                        className="mt-3"
+                        onClick={() => {
+                          setPrefs({ ocrLanguages: ['tam', 'eng'] });
+                          setOcrOpen(true);
+                        }}
+                      >
+                        <ScanText size={16} /> Fix with OCR
+                      </Button>
+                    </div>
+                  )}
                   <CleanView
                     blocks={blocks}
                     highlights={highlights}

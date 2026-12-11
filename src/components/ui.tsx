@@ -142,14 +142,17 @@ export function Segmented<T extends string>({
   options,
   onChange,
   label,
+  full,
 }: {
   value: T;
   options: { value: T; label: ReactNode }[];
   onChange: (v: T) => void;
   label: string;
+  /** Stretch to the container width with equal-width segments. */
+  full?: boolean;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex rounded-xl bg-surface-2 p-1">
+    <div role="radiogroup" aria-label={label} className={cx('rounded-xl bg-surface-2 p-1', full ? 'flex w-full' : 'inline-flex')}>
       {options.map((o) => (
         <button
           key={o.value}
@@ -157,7 +160,8 @@ export function Segmented<T extends string>({
           aria-checked={o.value === value}
           onClick={() => onChange(o.value)}
           className={cx(
-            'min-h-9 rounded-lg px-3 text-sm font-semibold transition',
+            'min-h-9 rounded-lg px-3 text-sm font-semibold whitespace-nowrap transition',
+            full && 'flex-1 px-1',
             o.value === value ? 'bg-surface text-primary shadow-card' : 'text-muted hover:text-fg',
           )}
         >
@@ -220,7 +224,8 @@ export function Dialog({
         )}
         style={{ paddingBottom: 'var(--sab)' }}
       >
-        <div className="flex items-center justify-between gap-2 px-5 pt-4 pb-2">
+        <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-line sm:hidden" aria-hidden="true" />
+        <div className="flex items-center justify-between gap-2 px-5 pt-2 pb-2 sm:pt-4">
           <h2 id={titleId} className="text-lg font-bold">
             {title}
           </h2>
@@ -297,18 +302,30 @@ export function Toasts() {
   );
 }
 
-export function Logo({ size = 36 }: { size?: number }) {
+/** The app icon (generated from assets/icon-source.png by scripts/make-icons.py). */
+export function Logo({ size = 36, className }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="shrink-0">
-      <defs>
-        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#6d63ff" />
-          <stop offset="1" stopColor="#3b30c9" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="16" fill="url(#lg)" />
-      <path d="M18 18h20a8 8 0 0 1 8 8v20H26a8 8 0 0 1-8-8z" fill="#fff" opacity=".95" />
-      <path d="M26 28h12M26 34h12M26 40h7" stroke="#4f46e5" strokeWidth="3" strokeLinecap="round" />
-    </svg>
+    <img
+      src={`${import.meta.env.BASE_URL}icon-192.png`}
+      width={size}
+      height={size}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      className={cx('shrink-0 select-none drop-shadow-[0_2px_6px_rgb(13_79_204/0.35)]', className)}
+    />
+  );
+}
+
+/** Large page title used by the top-level tabs, with optional subtitle and trailing actions. */
+export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
+  return (
+    <header className="mb-5 flex min-h-12 items-center gap-3">
+      <div className="min-w-0 flex-1">
+        <h1 className="truncate text-[26px] font-extrabold leading-tight tracking-tight">{title}</h1>
+        {subtitle && <p className="mt-0.5 text-sm text-muted">{subtitle}</p>}
+      </div>
+      {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
+    </header>
   );
 }

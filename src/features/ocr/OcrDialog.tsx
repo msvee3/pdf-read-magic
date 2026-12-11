@@ -19,7 +19,9 @@ export function OcrDialog({ docId, open, onClose }: { docId: string; open: boole
   if (!doc) return null;
   const todo = doc.emptyPages.filter((p) => !doc.ocrPages.includes(p));
   const allPages = Array.from({ length: doc.pageCount }, (_, i) => i + 1).filter((p) => !doc.ocrPages.includes(p));
-  const pages = scope === 'empty' ? todo : allPages;
+  // A document that already has a text layer can still be re-read with OCR (e.g. when its text comes out garbled).
+  const forceAll = todo.length === 0;
+  const pages = scope === 'empty' && !forceAll ? todo : allPages;
   const langs = prefs.ocrLanguages.length ? prefs.ocrLanguages : ['eng'];
   const needsNet = ocrNeedsNetwork(langs);
 
@@ -58,8 +60,18 @@ export function OcrDialog({ docId, open, onClose }: { docId: string; open: boole
           Results are saved so you only do this once.
         </p>
         <div className="rounded-xl bg-surface-2 p-3 text-sm">
-          <strong>{todo.length}</strong> page{todo.length === 1 ? '' : 's'} without selectable text ·{' '}
-          <strong>{doc.ocrPages.length}</strong> already recognised
+          {forceAll ? (
+            <>
+              Every page already has selectable text. If the text looks wrong (letters out of order or missing, common in some
+              Tamil and other Indic-script PDFs), choose the language below and re-read all <strong>{allPages.length}</strong>{' '}
+              page{allPages.length === 1 ? '' : 's'} with OCR.
+            </>
+          ) : (
+            <>
+              <strong>{todo.length}</strong> page{todo.length === 1 ? '' : 's'} without selectable text ·{' '}
+              <strong>{doc.ocrPages.length}</strong> already recognised
+            </>
+          )}
         </div>
         {!running && (
           <>
@@ -87,7 +99,7 @@ export function OcrDialog({ docId, open, onClose }: { docId: string; open: boole
                 </p>
               )}
             </fieldset>
-            {doc.kind === 'mixed' || todo.length === 0 ? (
+            {doc.kind === 'mixed' && !forceAll ? (
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" checked={scope === 'all'} onChange={(e) => setScope(e.target.checked ? 'all' : 'empty')} />
                 Also re-read pages that already have text (slower)

@@ -5,6 +5,7 @@ import App from './App';
 import { ads } from './services/ads';
 import { hideSplash } from './services/platform/native';
 import { db, requestPersistentStorage } from './services/storage/db';
+import { runMigrations } from './services/storage/migrations';
 import { usePrefs } from './state/prefs';
 import { useTts } from './state/tts';
 import './styles/index.css';
@@ -25,6 +26,7 @@ void (async () => {
   }
   await usePrefs.getState().load();
   await hideSplash();
+  void runMigrations();
   void requestPersistentStorage();
   void useTts.getState().loadVoices();
   void ads.init(); // consent -> SDK init (native only; no-op on web)

@@ -17,7 +17,7 @@
     "postinstall": "node scripts/copy-assets.mjs",
     "fixtures": "python3 e2e/make-fixtures.py",
     "test:e2e": "npm run build && node e2e/smoke.cjs && node e2e/features.cjs",
-    "icons": "node scripts/make-icons.cjs && node scripts/make-native-assets.cjs"
+    "icons": "python3 scripts/make-icons.py"
   },
   "dependencies": {
     "@capacitor-community/admob": "^9.0.0",

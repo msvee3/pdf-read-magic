@@ -4,9 +4,9 @@ import { BONUS_THEMES, usePrefs } from '@/state/prefs';
 import type { ThemeName } from '@/types';
 
 export const THEME_META: Record<ThemeName, { label: string; swatch: string; ring: string }> = {
-  system: { label: 'Auto', swatch: 'linear-gradient(135deg,#fff 50%,#181824 50%)', ring: '#888' },
-  light: { label: 'Light', swatch: '#ffffff', ring: '#d0cde6' },
-  dark: { label: 'Dark', swatch: '#14141f', ring: '#444' },
+  system: { label: 'Auto', swatch: 'linear-gradient(135deg,#fff 50%,#111a2b 50%)', ring: '#888' },
+  light: { label: 'Light', swatch: '#ffffff', ring: '#cfd9ec' },
+  dark: { label: 'Dark', swatch: '#111a2b', ring: '#5a6a8c' },
   sepia: { label: 'Sepia', swatch: '#f4ead3', ring: '#cdbd93' },
   midnight: { label: 'Midnight', swatch: '#000000', ring: '#4cc3ff' },
   forest: { label: 'Forest', swatch: '#eef5ec', ring: '#2f7d4f' },

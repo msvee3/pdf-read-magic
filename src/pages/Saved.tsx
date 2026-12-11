@@ -1,7 +1,7 @@
 import { Bookmark, Download, Highlighter, StickyNote, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Button, Card, EmptyState, IconButton, cx } from '@/components/ui';
+import { Button, Card, EmptyState, IconButton, PageHeader, cx } from '@/components/ui';
 import { useLive } from '@/hooks/useLive';
 import { shareOrDownload } from '@/services/platform/native';
 import { db } from '@/services/storage/db';
@@ -36,12 +36,13 @@ export default function Saved() {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-8 pt-4 sm:px-6">
-      <h1 className="mb-4 text-2xl font-extrabold">Saved</h1>
-      <div role="tablist" className="mb-4 flex gap-2">
+      <PageHeader title="Saved" subtitle="Bookmarks, highlights and notes from all your documents" />
+      <div role="tablist" aria-label="Saved items" className="mb-5 flex rounded-2xl bg-surface-2 p-1">
         {tabs.map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
-            className={cx('inline-flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold', tab === t.id ? 'bg-primary text-on-primary' : 'bg-surface text-muted border border-line')}>
-            <t.icon size={16} /> {t.label} <span className="opacity-70">{t.n}</span>
+            className={cx('inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl px-1 text-[13px] font-semibold transition', tab === t.id ? 'bg-surface text-primary shadow-card' : 'text-muted')}>
+            <t.icon size={16} className="shrink-0" /> <span className="truncate">{t.label}</span>
+            {t.n > 0 && <span className={cx('rounded-full px-1.5 text-[11px] leading-5', tab === t.id ? 'bg-accent-soft' : 'bg-line/70')}>{t.n}</span>}
           </button>
         ))}
       </div>

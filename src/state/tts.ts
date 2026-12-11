@@ -3,6 +3,7 @@ import type { Block } from '@/types';
 import { TtsController, type Paragraph, type TtsSnapshot } from '@/services/audio/controller';
 import { getTtsAdapter, type VoiceInfo } from '@/services/audio';
 import { ads } from '@/services/ads';
+import { onMediaCommand, syncMedia } from '@/services/platform/mediaPlayback';
 import { usePrefs } from './prefs';
 
 export const ttsController = new TtsController(getTtsAdapter());
@@ -75,4 +76,20 @@ ttsController.subscribe((snap) => {
     currentText: snap.state === 'idle' ? '' : (q?.text ?? ''),
   });
   ads.ctx.ttsActive = snap.state === 'playing' || snap.state === 'paused';
+  // system media controls (notification / lock screen / headset), so reading continues in the background
+  syncMedia(
+    snap.state === 'playing' ? 'playing' : snap.state === 'paused' ? 'paused' : 'stopped',
+    useTts.getState().title || 'ReadEase',
+    q?.text ?? '',
+  );
+});
+
+onMediaCommand((command) => {
+  const state = ttsController.snapshot().state;
+  if (command === 'stop') void ttsController.stop();
+  else if (state === 'idle' || state === 'error') return;
+  else if (command === 'play') void ttsController.resume();
+  else if (command === 'pause') void ttsController.pause();
+  else if (command === 'next') void ttsController.next();
+  else if (command === 'previous') void ttsController.previous();
 });

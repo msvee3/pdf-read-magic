@@ -19,3 +19,19 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# --- Room / WorkManager -------------------------------------------------------
+# WorkManager (pulled in by the Google Mobile Ads SDK) starts at app launch via
+# androidx.startup and opens its Room database. Room instantiates the generated
+# *_Impl class reflectively through its no-arg constructor; R8 full mode (default
+# since AGP 8) strips that constructor, crashing release builds on startup with
+# "Failed to create an instance of androidx.work.impl.WorkDatabase".
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keep class androidx.work.impl.WorkDatabase_Impl { <init>(); }
+-keep class * extends androidx.work.ListenableWorker {
+    public <init>(android.content.Context, androidx.work.WorkerParameters);
+}
+-keep class * extends androidx.work.InputMerger { <init>(); }
+
+# Keep line numbers so Play Console / crash-report stack traces can be de-obfuscated.
+-keepattributes SourceFile,LineNumberTable

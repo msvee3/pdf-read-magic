@@ -1,3 +1,4 @@
+import { detectScriptLang, sameLanguage } from './scriptLang';
 import { SpeechCancelled, type TtsAdapter } from './types';
 
 export type TtsState = 'idle' | 'playing' | 'paused' | 'error';
@@ -76,12 +77,21 @@ export class TtsController {
     while (my === this.run && this.index < this.queue.length) {
       const p = this.queue[this.index];
       this.emit();
+      // Text in an Indic script must not go to a voice for another language: switch to that language's voice.
+      const script = detectScriptLang(p.text);
+      const override = script && !sameLanguage(this.lang, script.lang) ? script : null;
       try {
-        await this.adapter.speak(p.text, { rate: this.rate, voiceId: this.voiceId, lang: this.lang });
+        await this.adapter.speak(p.text, {
+          rate: this.rate,
+          voiceId: override ? null : this.voiceId,
+          lang: override ? override.lang : this.lang,
+        });
       } catch (e) {
         if (e instanceof SpeechCancelled || my !== this.run) return;
         this.state = 'error';
-        this.error = (e as Error).message;
+        this.error = override
+          ? `Could not read this ${override.name} text aloud. Make sure a ${override.name} voice is installed in your device's text-to-speech settings. (${(e as Error).message})`
+          : (e as Error).message;
         this.emit();
         return;
       }

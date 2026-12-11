@@ -1,51 +1,58 @@
 @import 'tailwindcss';
 
 /* ---------- design tokens: every theme sets the same variables ---------- */
+/* Brand: the glossy royal blue of the app icon, with the amber of its bookmark as accent. */
 :root,
 [data-theme='light'] {
-  --bg: #f6f5fb;
+  --bg: #f3f6fc;
   --surface: #ffffff;
-  --surface-2: #efedf8;
-  --fg: #1c1b2b;
-  --muted: #62607a;
-  --line: #e1def0;
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
+  --surface-2: #eaf0fa;
+  --fg: #101a2e;
+  --muted: #56627d;
+  --line: #dbe3f1;
+  --primary: #1557d0;
+  --primary-hover: #0f46ad;
   --on-primary: #ffffff;
-  --accent-soft: #e9e7fd;
+  --accent-soft: #e1ebfd;
+  --accent: #f59e0b;
+  --accent-ink: #b45309;
+  --brand-grad: linear-gradient(135deg, #2a7cf5 0%, #0d4fcc 50%, #072f8f 100%);
   --danger: #c62828;
   --success: #1b7f4b;
-  --shadow: 0 1px 2px rgb(28 27 43 / 0.06), 0 6px 20px rgb(28 27 43 / 0.07);
+  --shadow: 0 1px 2px rgb(16 26 46 / 0.05), 0 8px 24px rgb(16 26 46 / 0.07);
   --reader-bg: #ffffff;
-  --reader-fg: #1f1e2e;
+  --reader-fg: #1b2233;
   --hl-yellow: #fde68a;
   --hl-green: #a7f3d0;
   --hl-blue: #bfdbfe;
   --hl-pink: #fbcfe8;
-  --active-para: rgb(79 70 229 / 0.12);
+  --active-para: rgb(21 87 208 / 0.12);
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: #0f0f17;
-  --surface: #181824;
-  --surface-2: #222233;
-  --fg: #ecebf7;
-  --muted: #a3a1bd;
-  --line: #2f2f45;
-  --primary: #8b83ff;
-  --primary-hover: #a29cff;
-  --on-primary: #11101e;
-  --accent-soft: #28264a;
+  --bg: #0a0f1a;
+  --surface: #111a2b;
+  --surface-2: #1a2539;
+  --fg: #e8eefb;
+  --muted: #9aa8c4;
+  --line: #243250;
+  --primary: #6aa5ff;
+  --primary-hover: #8cb9ff;
+  --on-primary: #03142f;
+  --accent-soft: #15284a;
+  --accent: #fbbf24;
+  --accent-ink: #fbbf24;
+  --brand-grad: linear-gradient(135deg, #1d63dc 0%, #0b3ca3 55%, #06245f 100%);
   --danger: #ff8a80;
   --success: #6fdc9f;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
-  --reader-bg: #14141f;
-  --reader-fg: #dcdbea;
+  --reader-bg: #0f1624;
+  --reader-fg: #d8e0f0;
   --hl-yellow: #8a6d12;
   --hl-green: #1f6b4b;
   --hl-blue: #254f8c;
   --hl-pink: #8c2f63;
-  --active-para: rgb(139 131 255 / 0.18);
+  --active-para: rgb(106 165 255 / 0.18);
   color-scheme: dark;
 }
 [data-theme='sepia'] {
@@ -59,6 +66,9 @@
   --primary-hover: #6f3a0c;
   --on-primary: #fff8ea;
   --accent-soft: #ecdcb7;
+  --accent: #d97706;
+  --accent-ink: #92400e;
+  --brand-grad: linear-gradient(135deg, #a8642a 0%, #8a4b14 55%, #5e300a 100%);
   --danger: #a52a1b;
   --success: #3f6b2a;
   --shadow: 0 1px 2px rgb(59 47 30 / 0.1), 0 6px 20px rgb(59 47 30 / 0.1);
@@ -83,6 +93,9 @@
   --primary-hover: #7ad3ff;
   --on-primary: #00131c;
   --accent-soft: #0b2230;
+  --accent: #fbbf24;
+  --accent-ink: #fbbf24;
+  --brand-grad: linear-gradient(135deg, #0e4f73 0%, #08324c 55%, #041a29 100%);
   --danger: #ff8a80;
   --success: #6fdc9f;
   --shadow: none;
@@ -106,6 +119,9 @@
   --primary-hover: #25663f;
   --on-primary: #ffffff;
   --accent-soft: #d3e8d6;
+  --accent: #d97706;
+  --accent-ink: #92400e;
+  --brand-grad: linear-gradient(135deg, #3f9a64 0%, #2f7d4f 55%, #1c5233 100%);
   --danger: #b3261e;
   --success: #1b7f4b;
   --shadow: 0 1px 2px rgb(29 43 31 / 0.08), 0 6px 20px rgb(29 43 31 / 0.08);
@@ -130,11 +146,13 @@
   --color-primary-hover: var(--primary-hover);
   --color-on-primary: var(--on-primary);
   --color-accent-soft: var(--accent-soft);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-danger: var(--danger);
   --color-success: var(--success);
   --shadow-card: var(--shadow);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans Tamil', 'Nirmala UI', Latha, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', 'Noto Serif Tamil', 'Noto Sans Tamil', 'Nirmala UI', Latha, serif;
 }
 
 html,
@@ -213,6 +231,33 @@ button {
 }
 .anim-fade {
   animation: fade 0.18s ease-out both;
+}
+
+/* ---------- brand surfaces ---------- */
+.brand-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--brand-grad);
+  color: #fff;
+}
+/* soft glossy highlight, echoing the app icon */
+.brand-hero::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.22), transparent);
+  z-index: -1;
+  pointer-events: none;
+}
+.press {
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.press:active {
+  transform: scale(0.98);
 }
 
 /* ---------- clean reader typography ---------- */
@@ -332,7 +377,7 @@ mark.search-hit {
   transform-origin: 0% 0%;
 }
 .textLayer ::selection {
-  background: rgb(79 70 229 / 0.35);
+  background: rgb(21 87 208 / 0.35);
 }
 .textLayer .markedContent {
   display: contents;

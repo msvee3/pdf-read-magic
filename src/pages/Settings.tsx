@@ -1,6 +1,6 @@
-import { Archive, Gift, HardDrive, Info, Mic, ScanText, ShieldCheck, Trash2, Upload, Palette } from 'lucide-react';
+import { Archive, ExternalLink, Gift, HardDrive, Info, Mic, ScanText, ShieldCheck, Trash2, Upload, Palette } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Button, Card, ConfirmDialog, Progress, Segmented, cx } from '@/components/ui';
+import { Button, Card, ConfirmDialog, PageHeader, Progress, Segmented, cx } from '@/components/ui';
 import { ThemePicker } from '@/features/reader/TypographySheet';
 import { ads, useAds } from '@/services/ads';
 import { OCR_LANGUAGES } from '@/services/ocr/languages';
@@ -14,11 +14,19 @@ import { usePrefs } from '@/state/prefs';
 import { toast } from '@/state/toast';
 import { formatBytes } from '@/utils/misc';
 
+const SITE = 'https://app.oodhwe.in/readease';
+const ABOUT_LINKS = [
+  { label: 'About ReadEase', href: SITE },
+  { label: 'Privacy policy', href: `${SITE}/privacy` },
+  { label: 'Terms of service', href: `${SITE}/terms` },
+  { label: 'More from developer', href: 'https://play.google.com/store/apps/developer?id=oodhwe' },
+];
+
 function Section({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
     <section className="mb-5" aria-label={title}>
-      <h2 className="mb-2 flex items-center gap-2 px-1 text-sm font-bold uppercase tracking-wider text-muted">
-        {icon} {title}
+      <h2 className="mb-2 flex items-center gap-2 px-1 text-xs font-bold uppercase tracking-[0.12em] text-muted">
+        <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-accent-soft text-primary">{icon}</span> {title}
       </h2>
       <Card className="space-y-4 p-4">{children}</Card>
     </section>
@@ -92,13 +100,13 @@ export default function Settings() {
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 pb-8 pt-4 sm:px-6">
-      <h1 className="mb-4 text-2xl font-extrabold">Settings</h1>
+      <PageHeader title="Settings" />
 
       <Section icon={<Palette size={16} />} title="Appearance">
         <ThemePicker />
         <div>
           <div className="mb-2 text-sm font-semibold">Open documents in</div>
-          <Segmented label="Default reading mode" value={prefs.defaultMode} onChange={(defaultMode) => setPrefs({ defaultMode })}
+          <Segmented full label="Default reading mode" value={prefs.defaultMode} onChange={(defaultMode) => setPrefs({ defaultMode })}
             options={[{ value: 'clean', label: 'Clean reading' }, { value: 'original', label: 'Original PDF' }]} />
         </div>
         <div>
@@ -192,6 +200,15 @@ export default function Settings() {
 
       <Section icon={<Info size={16} />} title="About">
         <p className="text-sm text-muted">ReadEase 1.0.0 · running on {platform()}{native ? '' : ' (web/PWA)'}.</p>
+        <ul className="divide-y divide-line overflow-hidden rounded-xl bg-surface-2 text-sm">
+          {ABOUT_LINKS.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 px-3 py-3 font-medium hover:bg-accent-soft">
+                {l.label} <ExternalLink size={16} className="text-muted" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <ConfirmDialog open={wipe} onClose={() => setWipe(false)} title="Delete everything?" confirmLabel="Delete all"

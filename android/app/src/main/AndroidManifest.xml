@@ -24,6 +24,15 @@
 
         </activity>
 
+        <!-- Keeps read-aloud running with the screen off / in other apps and shows media controls. -->
+        <service
+            android:name=".MediaPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <receiver
+            android:name=".MediaActionReceiver"
+            android:exported="false" />
+
         <!-- AdMob App ID. Ships with Google's TEST app id; replace admob_app_id in res/values/strings.xml for release. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
@@ -54,4 +63,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Advertising ID (Android 13+), used by the Google Mobile Ads SDK only. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <!-- Background read-aloud: foreground media-playback service, its notification (Android 13+) and keeping the CPU awake while speaking. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 </manifest>

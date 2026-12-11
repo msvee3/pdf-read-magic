@@ -17,7 +17,7 @@ export function DocMenu({ doc, onClose }: { doc: DocRecord | null; onClose: () =
   const [ocr, setOcr] = useState(false);
   const ttsDoc = useTts((s) => s.docId);
   if (!doc) return null;
-  const canOcr = doc.emptyPages.length > 0 || doc.kind !== 'text';
+  const scanned = doc.emptyPages.length > 0 || doc.kind !== 'text';
 
   const doExport = async () => {
     const inputs = await collectExportInputs([doc.id]);
@@ -36,11 +36,9 @@ export function DocMenu({ doc, onClose }: { doc: DocRecord | null; onClose: () =
         <button className={item} onClick={() => nav(`/read/${doc.id}`)}>
           <BookOpen size={20} /> Open
         </button>
-        {canOcr && (
-          <button className={item} onClick={() => setOcr(true)}>
-            <ScanText size={20} /> Recognise text (OCR)
-          </button>
-        )}
+        <button className={item} onClick={() => setOcr(true)}>
+          <ScanText size={20} /> {scanned ? 'Recognise text (OCR)' : 'Re-read with OCR'}
+        </button>
         <button className={item} onClick={() => void doExport()}>
           <Download size={20} /> Export notes &amp; highlights
         </button>

@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   android: { allowMixedContent: false },
   plugins: {
-    SplashScreen: { launchAutoHide: false, backgroundColor: '#4f46e5', showSpinner: false },
+    SplashScreen: { launchAutoHide: false, backgroundColor: '#0146b9', showSpinner: false },
     StatusBar: { overlaysWebView: false },
   },
 };

@@ -12,13 +12,13 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+      includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
         name: 'ReadEase – Smart PDF Reader',
         short_name: 'ReadEase',
         description: 'Private offline PDF reader with text-to-speech, OCR, highlights and notes.',
-        theme_color: '#4f46e5',
-        background_color: '#f7f5ff',
+        theme_color: '#0146b9',
+        background_color: '#f4f7fd',
         display: 'standalone',
         orientation: 'any',
         start_url: '/',

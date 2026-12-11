@@ -1,6 +1,6 @@
-import { Library as LibraryIcon, Upload } from 'lucide-react';
+import { Library as LibraryIcon, Search, Upload } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Button, EmptyState, Segmented } from '@/components/ui';
+import { Button, EmptyState, PageHeader, Segmented } from '@/components/ui';
 import { DocCard } from '@/features/library/DocCard';
 import { DocMenu } from '@/features/library/DocMenu';
 import { ImportQueue } from '@/features/library/ImportQueue';
@@ -29,30 +29,38 @@ export default function Library() {
     };
     return l.sort(cmp[sort]);
   }, [docs, sort, filter]);
+  const finished = docs.filter((d) => d.completedAt).length;
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 pb-8 pt-4 sm:px-6">
-      <div className="mb-4 flex items-center justify-between gap-2">
-        <h1 className="text-2xl font-extrabold">Library</h1>
-        <Button onClick={() => void pick()} data-testid="upload">
-          <Upload size={18} /> Upload PDF
-        </Button>
-      </div>
+      <PageHeader
+        title="Library"
+        subtitle={docs.length ? `${docs.length} document${docs.length === 1 ? '' : 's'} · ${finished} finished` : undefined}
+        actions={
+          <Button onClick={() => void pick()} data-testid="upload" className="press !rounded-full">
+            <Upload size={18} /> Upload
+          </Button>
+        }
+      />
       <ImportQueue />
       {docs.length === 0 ? (
         <EmptyState icon={<LibraryIcon size={36} />} title="Your library is empty" text="Import PDFs from your device. You can select several at once." action={<Button onClick={() => void pick()}><Upload size={18} /> Upload PDF</Button>} />
       ) : (
         <>
-          <div className="mb-5 flex flex-wrap items-center gap-3">
-            <input
-              type="search"
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-              placeholder="Filter by title…"
-              aria-label="Filter documents"
-              className="h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface px-4 outline-none focus:border-primary"
-            />
+          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <label className="relative min-w-0 flex-1">
+              <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+              <input
+                type="search"
+                value={filter}
+                onChange={(e) => setFilter(e.target.value)}
+                placeholder="Filter by title…"
+                aria-label="Filter documents"
+                className="h-11 w-full rounded-xl border border-line bg-surface pl-10 pr-4 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15"
+              />
+            </label>
             <Segmented
+              full
               label="Sort"
               value={sort}
               onChange={setSort}

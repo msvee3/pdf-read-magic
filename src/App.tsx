@@ -156,13 +156,19 @@ export default function App() {
         {!inReader && (
           <nav
             aria-label="Main navigation"
-            className="safe-x fixed inset-x-0 z-30 flex border-t border-line bg-surface/95 backdrop-blur md:hidden"
+            className="safe-x fixed inset-x-0 z-30 flex border-t border-line/70 bg-surface/90 shadow-[0_-4px_20px_rgb(16_26_46/0.06)] backdrop-blur-xl md:hidden"
             style={{ bottom: 'var(--ad-h)', paddingBottom: hasBanner ? 0 : 'var(--sab)' }}
           >
             {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => cx('flex h-16 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition', isActive ? 'text-primary' : 'text-muted')}>
-                <n.icon size={22} />
-                {n.label}
+              <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => cx('group flex h-16 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors', isActive ? 'text-primary' : 'text-muted')}>
+                {({ isActive }) => (
+                  <>
+                    <span className={cx('flex h-8 w-14 items-center justify-center rounded-full transition-all duration-200', isActive ? 'bg-accent-soft' : 'group-active:bg-surface-2')}>
+                      <n.icon size={22} strokeWidth={isActive ? 2.4 : 2} />
+                    </span>
+                    {n.label}
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>

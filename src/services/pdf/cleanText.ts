@@ -1,5 +1,6 @@
 import type { BlockType, PageLine } from '@/types';
 import { sanitizeText } from '@/utils/sanitize';
+import { looksVisualOrder, visualToLogicalTamil } from './tamil';
 
 export interface PageInput {
   page: number;
@@ -105,7 +106,17 @@ function join(a: string, b: string): string {
   return `${a} ${b}`;
 }
 
-export function buildBlocks(pages: PageInput[]): BlockDraft[] {
+/** Fix script-specific extraction problems (currently: Tamil visual vowel order). OCR pages are already logical. */
+export function normalizePages(pages: PageInput[]): PageInput[] {
+  const textLines = pages.filter((p) => p.source === 'text').flatMap((p) => p.lines.map((l) => l.t));
+  if (!looksVisualOrder(textLines)) return pages;
+  return pages.map((p) =>
+    p.source === 'text' ? { ...p, lines: p.lines.map((l) => ({ ...l, t: visualToLogicalTamil(l.t) })) } : p,
+  );
+}
+
+export function buildBlocks(input: PageInput[]): BlockDraft[] {
+  const pages = normalizePages(input);
   const body = bodyFontSize(pages);
   const repeated = detectRepeatedEdges(pages);
   const out: BlockDraft[] = [];
