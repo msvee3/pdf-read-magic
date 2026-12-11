@@ -26,7 +26,7 @@
 
         <!-- Keeps read-aloud running with the screen off / in other apps and shows media controls. -->
         <service
-            android:name=".MediaPlaybackService"
+            android:name=".ReadAloudService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
         <receiver

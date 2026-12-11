@@ -48,6 +48,7 @@ export const useTts = create<TtsStore>((set, get) => ({
     ttsController.rate = tts.rate;
     ttsController.voiceId = tts.voiceId;
     ttsController.lang = tts.lang;
+    ttsController.title = title;
     set({
       docId,
       title,
@@ -60,6 +61,7 @@ export const useTts = create<TtsStore>((set, get) => ({
     ttsController.rate = tts.rate;
     ttsController.voiceId = tts.voiceId;
     ttsController.lang = tts.lang;
+    ttsController.title = 'Selected text';
     set({ docId: null, title: 'Selected text', refs: [{ blockIdx: -1, page: get().currentPage ?? 1 }] });
     await ttsController.play(0, [{ text, ref: -1 }]);
   },
@@ -93,3 +95,14 @@ onMediaCommand((command) => {
   else if (command === 'next') void ttsController.next();
   else if (command === 'previous') void ttsController.previous();
 });
+
+// Android: the foreground service reads in the background and keeps going on its own. A fresh start of the app has
+// no queue to show for any speech left over from before, so clear it; when the app is brought back to the
+// foreground, catch up with where the service has got to.
+const queuePlayer = getTtsAdapter().queuePlayer;
+if (queuePlayer) {
+  void queuePlayer.stop().catch(() => undefined);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') void ttsController.refreshFromNative();
+  });
+}
